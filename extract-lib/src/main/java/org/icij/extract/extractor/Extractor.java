@@ -1156,6 +1156,8 @@ public class Extractor implements AutoCloseable {
         // Only include "safe" tags in the HTML output from Tika's HTML parser.
         // This excludes script tags and objects.
         context.set(HtmlMapper.class, DefaultHtmlMapper.INSTANCE);
+        // For retrocompatibility, ids need to be computed using DomExtractors instead of Sax onen as it was the normal up to Tika 4.3.0
+        OfficeExtractors.useDomExtractors(context);
 
         TemporaryResources embedTextResources = null;
         if (EmbedHandling.SPAWN == embedHandling) {

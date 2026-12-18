@@ -10,6 +10,7 @@ import org.apache.tika.extractor.EmbeddedDocumentExtractor;
 import org.apache.tika.parser.ParseContext;
 import org.apache.tika.parser.Parser;
 import org.apache.tika.parser.html.HtmlMapper;
+import org.apache.tika.parser.microsoft.OfficeParserConfig;
 import org.apache.tika.parser.ocr.TesseractOCRConfig;
 import org.apache.tika.parser.pdf.PDFParserConfig;
 import org.apache.tika.sax.BodyContentHandler;
@@ -734,7 +735,7 @@ public class EmbedSpawner extends EmbedParser {
 		return isolated;
 	}
 
-	// Copies the parsing collaborators every derived parse needs (parser + OCR/PDF/HTML config +
+	// Copies the parsing collaborators every derived parse needs (parser + OCR/PDF/HTML/Office config +
 	// selector) from `source` into `target`, WITHOUT the EmbeddedDocumentExtractor or PstFanoutConfig.
 	// Single maintenance point shared by fork() and buildIsolatedOcrContext(): if Extractor starts
 	// setting a new parsing-config key on the context, add it here once.
@@ -749,6 +750,8 @@ public class EmbedSpawner extends EmbedParser {
 		if (html != null) { target.set(HtmlMapper.class, html); }
 		final DocumentSelector selector = source.get(DocumentSelector.class);
 		if (selector != null) { target.set(DocumentSelector.class, selector); }
+		final OfficeParserConfig office = source.get(OfficeParserConfig.class);
+		if (office != null) { target.set(OfficeParserConfig.class, office); }
 	}
 
 	// Builds a fork's own ParseContext: a copy of the base parsing config, MINUS the

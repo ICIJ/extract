@@ -12,7 +12,7 @@
     <name>Extract Lib</name>
     <packaging>jar</packaging>
     <properties>
-        <tika-version>3.3.0</tika-version>
+        <tika-version>3.4.0</tika-version>
         <!-- Must match the asm.version expected by tika-version's ClassParser (org.objectweb.asm.ASM9).
              Pinned as a direct dependency so a nearer/older asm on a downstream runtime classpath
              cannot shadow it and break .class parsing with "Unsupported api 589824". -->
