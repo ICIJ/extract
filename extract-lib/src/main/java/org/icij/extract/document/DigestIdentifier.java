@@ -34,7 +34,8 @@ public class DigestIdentifier extends AbstractIdentifier {
 		// - the embedded document name
 		final Metadata metadata = embed.getMetadata();
 		final String embeddedRelationshipId = metadata.get(TikaCoreProperties.EMBEDDED_RELATIONSHIP_ID);
-		final String name = metadata.get(TikaCoreProperties.RESOURCE_NAME_KEY);
+		// The resource name computation changed between different versions of Tika for embedded files
+		final String name = TikaRetroCompatibility.resourceNameAsIndexed(embed);
 		final String hash = hash(embed);
 
 		// A content-less embed has no file digest. This happens for a PST/OST by-value attachment the

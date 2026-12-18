@@ -424,7 +424,7 @@ public class EmbeddedDocumentMemoryExtractorTest {
         //WHEN
         TikaDocumentSource actual = contentExtractor.extract(
                 documentFactory.create(Paths.get(getClass().getResource("/documents/embedded_with_duplicate.tgz").getPath())),
-                "2519f5fc76b8e243c8b0ae42cbee55afd3b0c0ffe67d31a5a8f2a9b13f2998e8");
+                "e46d20adb222b098c52ceddb2c7388be37638decae203047987b0d29c526c021");
 
         //THEN
         assertThat(new String(actual.getContent()).replace("\n", "")).isEqualTo("level2");
@@ -442,7 +442,7 @@ public class EmbeddedDocumentMemoryExtractorTest {
         
         //WHEN
         TikaDocument doc = documentFactory.create(Paths.get(getClass().getResource("/documents/embedded_with_duplicate.tgz").getPath()));
-        String digest = "d4f96c1c29d838a99e95b72bfd949f2cf802afddefa1e1d92e358e15bac5abcd";
+        String digest = "3a2ad755e05346158a7428ef4f6c0588baa06792ce10813178b89faf2d5a1895";
 
         //THEN
         assertThat(ocrExtractor.extract(doc, digest)).isNotNull();
