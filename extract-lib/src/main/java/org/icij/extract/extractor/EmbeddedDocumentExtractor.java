@@ -79,6 +79,8 @@ public class EmbeddedDocumentExtractor {
     private ParseContext newParseContext() {
         ParseContext context = new ParseContext();
         context.set(Parser.class, parser);
+        // For retrocompatibility, ids need to be computed using DomExtractors instead of Sax onen as it was the normal up to Tika 4.3.0
+        OfficeExtractors.useDomExtractors(context);
         if (ocr) {
             TesseractOCRConfig ocrConfig = new TesseractOCRConfig();
             ocrConfig.setSkipOcr(true);

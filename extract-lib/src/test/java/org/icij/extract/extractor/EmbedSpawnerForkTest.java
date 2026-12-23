@@ -2,6 +2,7 @@ package org.icij.extract.extractor;
 
 import org.apache.tika.io.TemporaryResources;
 import org.apache.tika.parser.ParseContext;
+import org.apache.tika.parser.microsoft.OfficeParserConfig;
 import org.icij.extract.document.DigestIdentifier;
 import org.icij.extract.document.DocumentFactory;
 import org.icij.extract.document.TikaDocument;
@@ -86,5 +87,22 @@ public class EmbedSpawnerForkTest {
                 64L * 1024 * 1024, new TemporaryResources(), () -> false, 5);
         final EmbedSpawner forked = base.fork();
         assertThat(forked.maxEmbedDepthForTest()).isEqualTo(5);
+    }
+
+    @Test
+    public void test_a_fork_keeps_the_office_parser_config_so_its_docx_embeds_get_the_indexed_ids() {
+        final ParseContext base = new ParseContext();
+        final OfficeParserConfig officeConfig = new OfficeParserConfig();
+        base.set(OfficeParserConfig.class, officeConfig);
+        final TikaDocument root = new DocumentFactory()
+                .withIdentifier(new DigestIdentifier("SHA-256", Charset.defaultCharset()))
+                .create(Paths.get("/tmp/fake-root.pst"));
+        final EmbedSpawner baseSpawner = new EmbedSpawner(root, base, null,
+                w -> new org.apache.tika.sax.BodyContentHandler(w),
+                64L * 1024 * 1024, new TemporaryResources(), () -> false);
+
+        final EmbedSpawner forked = baseSpawner.fork();
+
+        assertThat(forked.parseContextForTest().get(OfficeParserConfig.class)).isSameAs(officeConfig);
     }
 }
